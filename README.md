@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Startup Reality Check
 
-## Getting Started
+> **Stop building. Start validating.** A brutal, AI-powered reality check for early-stage startup ideas.
 
-First, run the development server:
+Startup Reality Check is a 3-minute validation tool designed to force founders to confront the hardest questions about their market, competition, and execution readiness before writing a single line of code. 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Built with a premium glass-morphic UI, smooth Framer Motion animations, and powered by Google's Gemini AI.
+
+## 🧠 How It Works
+
+The application follows a structured, multi-pass validation architecture:
+
+```mermaid
+graph TD
+    A[User Visits Landing Page] -->|Starts Assessment| B(Frontend Assessment Form)
+    B -->|Completes 17 Questions| C{Submit Data}
+    
+    subgraph "Vercel Deployment / Backend"
+        C -->|POST /api/analyze| D[Serverless Function]
+        D -->|Step 1: Calculate Hard Scores| E[Deterministic Scoring Engine]
+        D -->|Step 2: Contextual Prompt| F[Gemini AI Interface]
+    end
+    
+    F <-->|Generate Insights| G[(Google Gemini API)]
+    
+    D -->|Step 3: Combine JSON Data| H{Return Results}
+    H -->|Render Dashboard| I[Results Dashboard]
+    
+    I --> J[Strengths & Risks]
+    I --> K[Category Breakdown]
+    I --> L[Competitor Landscape]
+    I --> M[30-Day Action Plan]
+    
+    style A fill:#fafafa,stroke:#e4e4e7,color:#09090b
+    style B fill:#e0e7ff,stroke:#818cf8,color:#3730a3
+    style D fill:#fef3c7,stroke:#f59e0b,color:#b45309
+    style G fill:#d1fae5,stroke:#10b981,color:#065f46
+    style I fill:#fee2e2,stroke:#ef4444,color:#991b1b
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+* **Frontend Framework:** Next.js (App Router)
+* **Styling:** Tailwind CSS (v4) with custom CSS Variables
+* **UI/UX & Animations:** Framer Motion, Lucide React, Sonner
+* **Backend:** Vercel Python Serverless Functions (`/api`) and Next.js Route Handlers (Local Dev Fallback)
+* **AI Engine:** Google Gemini API (Flash 2.0)
+* **Deployment:** Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Local Setup
 
-## Learn More
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/reality-of-startups.git
+   cd reality-of-startups
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Environment Variables:**
+   Rename `.env.local.example` to `.env.local` (or create a new `.env.local` file) and add your Gemini API Key:
+   ```env
+   GEMINI_API_KEY=your_api_key_here
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-## Deploy on Vercel
+## 🌐 Deployment
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This application is highly optimized for deployment on **Vercel**. 
+The repository includes a `vercel.json` configuration file that natively maps the Python backend routing seamlessly for production.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Install the Vercel CLI: `npm i -g vercel`
+2. Run `vercel --prod`
+3. Add your `GEMINI_API_KEY` to the Environment Variables in the Vercel Dashboard.
+4. Redeploy.
+
+---
+**Built for Digital Heroes**
